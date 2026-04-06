@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vancouver Medi Spa — redesign concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #c78f7e;
+      --accent-2: #8f5d53;
+      --bg: #f7f1ee;
+      --panel: #fffaf8;
+      --ink: #201918;
+      --muted: #6c5c59;
+      --border: rgba(0,0,0,0.08);
+      --shadow: 0 20px 60px rgba(0,0,0,0.08);
+      --radius: 24px;
+      --radius-sm: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
+    a { color: inherit; text-decoration: none; }
+    .banner { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; text-align: center; font-size: 14px; color: var(--muted); }
+    .banner strong { color: var(--ink); }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 8px; }
+    .brand { font-weight: 800; letter-spacing: 0.02em; }
+    .brand small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 4px; }
+    .hero { padding: 52px 0 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch; }
+    .hero-copy, .hero-card, .section, .cta, .footer { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .hero-copy { padding: 42px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.7); padding: 10px 14px; border-radius: 999px; color: var(--muted); font-size: 13px; border: 1px solid var(--border); }
+    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.05; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 5vw, 4.7rem); margin: 18px 0 18px; max-width: 12ch; }
+    .hero-copy p { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 60ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 20px; border-radius: 14px; font-weight: 700; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-secondary { background: #fff; border: 1px solid var(--border); color: var(--ink); }
+    .hero-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; background: linear-gradient(160deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84)); }
+    .hero-card .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-card .big { font-family: Fraunces, Georgia, serif; font-size: 40px; margin: 14px 0 10px; }
+    .hero-card p { color: var(--muted); line-height: 1.7; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pill { padding: 10px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 14px; }
+    .grid { display: grid; gap: 24px; }
+    .section { padding: 36px; margin-top: 26px; }
+    .section-head { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin-bottom: 26px; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 60ch; line-height: 1.7; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 22px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--border); }
+    .card h3, .detail h3 { margin: 0 0 8px; font-size: 20px; }
+    .card p, .detail p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .detail { padding: 24px; border-radius: var(--radius-sm); background: linear-gradient(180deg, #fff, rgba(255,255,255,0.84)); border: 1px solid var(--border); }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.8; }
+    li + li { margin-top: 10px; }
+    .cta { margin: 28px 0 40px; padding: 34px; display: flex; justify-content: space-between; gap: 22px; align-items: center; background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84)); }
+    .cta p { color: var(--muted); margin: 12px 0 0; line-height: 1.7; max-width: 58ch; }
+    .footer { padding: 26px 28px 34px; margin-bottom: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; }
+    .footer small { color: var(--muted); display: block; margin-top: 6px; line-height: 1.7; }
+    .footer h3 { margin-bottom: 8px; }
+    .footer .linkline { display: flex; flex-direction: column; gap: 10px; color: var(--muted); line-height: 1.7; }
+    .tiny { color: var(--muted); font-size: 13px; margin-top: 24px; }
+    @media (max-width: 960px) {
+      .hero, .detail-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .section-head, .cta { flex-direction: column; align-items: start; }
+      .hero-copy, .section, .cta, .footer, .hero-card { padding: 24px; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">This is a redesign concept for <strong>Vancouver Medi Spa</strong> — not the live website.</div>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">Vancouver Medi Spa<small>Medical aesthetics / med spa · Downtown Vancouver</small></div>
+      <a class="btn btn-secondary" href="https://vancouvermedispa.ca/" target="_blank" rel="noreferrer">Current site</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Downtown Vancouver med spa redesign concept</div>
+        <h1>A calmer, higher-trust digital front door for consult-driven aesthetics.</h1>
+        <p>This concept reorganizes Vancouver Medi Spa around clearer treatment pathways, stronger credibility, and a simpler consultation-first booking flow.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#fixes">See what changed</a>
+          <a class="btn btn-secondary" href="#contact">Contact section</a>
+        </div>
+        <div class="pill-row"><div class="pill">10+ years with Fotona Laser</div><div class="pill">Complimentary consultations available</div><div class="pill">Downtown Vancouver clinic</div></div>
+      </div>
+      <aside class="hero-card">
+        <div>
+          <div class="label">Preview goal</div>
+          <div class="big">Sharper first impression</div>
+          <p>Believable homepage direction focused on trust, clearer service hierarchy, and less friction on the way to booking.</p>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Preview URL ready</div>
+          <div class="pill">Mobile-first layout</div>
+          <div class="pill">No generic agency fluff</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head">
+        <div>
+          <h2>Homepage structure</h2>
+        </div>
+        <p>A realistic direction for how the business could present itself online without changing the brand into something unrecognizable.</p>
+      </div>
+      <div class="cards"><article class="card"><h3>Laser Skin Renewal</h3><p>Clearer entry points for pigmentation, texture, redness, and overall skin rejuvenation.</p></article><article class="card"><h3>Lift, Tighten &amp; Tone</h3><p>A premium presentation for non-invasive lifting, tightening, and age-management services.</p></article><article class="card"><h3>Hair &amp; Body Concerns</h3><p>Scannable sections for hair removal, body treatments, and stubborn concern-led pathways.</p></article><article class="card"><h3>Consultation Planning</h3><p>A sharper consultation CTA with expectation-setting, FAQs, and next-step confidence.</p></article></div>
+    </section>
+
+    <section class="section" id="fixes">
+      <div class="section-head">
+        <div><h2>What this concept fixes</h2></div>
+        <p>Everything here comes directly from issues visible on the current site — not generic redesign boilerplate.</p>
+      </div>
+      <ul><li>Turns the current run-on homepage headline into one clear promise.</li><li>Breaks the long list of skin concerns into treatment-led sections people can actually scan.</li><li>Pulls technology and expertise closer to the top instead of burying them inside dense copy.</li><li>Makes the consultation action feel premium and obvious on mobile.</li></ul>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>Design rationale</h2></div>
+        <p>Why this version should convert more cleanly while still feeling believable for the business and the neighbourhood.</p>
+      </div>
+      <div class="detail-grid"><div class="detail"><h3>What the current site undersells</h3><p>The business feels established and clinical, but the homepage reads more like a crowded flyer than a premium consultation-led brand.</p></div><div class="detail"><h3>What this concept changes</h3><p>The redesign puts one promise up front, groups services by intent, and creates a calmer path to booking.</p></div><div class="detail"><h3>Why it fits the category</h3><p>Medical aesthetics sites win when they reduce overwhelm, build trust fast, and make the next step feel safe.</p></div></div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div>
+        <h2>Make the first impression feel as premium as the in-person visit.</h2>
+        <p>Designed as a believable homepage direction for consultation bookings, treatment discovery, and better trust packaging.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:info@vancouvermedispa.ca">Email business</a>
+        <a class="btn btn-secondary" href="https://vancouvermedispa.ca/" target="_blank" rel="noreferrer">Open current site</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h3>Vancouver Medi Spa</h3>
+          <small>Preview concept created on 2026-04-06 for outreach review. The live business remains at https://vancouvermedispa.ca/.</small>
+        </div>
+        <div class="linkline">
+          <strong>Contact</strong>
+          <span><a href="mailto:info@vancouvermedispa.ca">info@vancouvermedispa.ca</a></span>
+          <span><a href="tel:6046201772">(604) 620-1772</a></span>
+        </div>
+        <div class="linkline">
+          <strong>Location</strong>
+          <span>1086 Hornby St, Vancouver, BC V6Z 1V6</span>
+          <span>Downtown Vancouver</span>
+        </div>
+      </div>
+      <div class="tiny">Redesign concept by Garv. Not affiliated with the business.</div>
+    </footer>
+  </div>
+</body>
+</html>

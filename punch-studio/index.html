@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punch Studio — redesign concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #e56f8c;
+      --accent-2: #b94d6a;
+      --bg: #fff6f7;
+      --panel: #fffdfd;
+      --ink: #24161b;
+      --muted: #70515c;
+      --border: rgba(0,0,0,0.08);
+      --shadow: 0 20px 60px rgba(0,0,0,0.08);
+      --radius: 24px;
+      --radius-sm: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, sans-serif; color: var(--ink); background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%); }
+    a { color: inherit; text-decoration: none; }
+    .banner { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,0.92); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); padding: 12px 20px; text-align: center; font-size: 14px; color: var(--muted); }
+    .banner strong { color: var(--ink); }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0 8px; }
+    .brand { font-weight: 800; letter-spacing: 0.02em; }
+    .brand small { display: block; color: var(--muted); font-weight: 500; font-size: 12px; margin-top: 4px; }
+    .hero { padding: 52px 0 36px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 28px; align-items: stretch; }
+    .hero-copy, .hero-card, .section, .cta, .footer { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .hero-copy { padding: 42px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; background: rgba(255,255,255,0.7); padding: 10px 14px; border-radius: 999px; color: var(--muted); font-size: 13px; border: 1px solid var(--border); }
+    h1, h2 { font-family: Fraunces, Georgia, serif; line-height: 1.05; margin: 0; }
+    h1 { font-size: clamp(2.8rem, 5vw, 4.7rem); margin: 18px 0 18px; max-width: 12ch; }
+    .hero-copy p { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 60ch; }
+    .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 14px 20px; border-radius: 14px; font-weight: 700; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff; }
+    .btn-secondary { background: #fff; border: 1px solid var(--border); color: var(--ink); }
+    .hero-card { padding: 28px; display: flex; flex-direction: column; justify-content: space-between; min-height: 100%; background: linear-gradient(160deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84)); }
+    .hero-card .label { color: var(--muted); font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; }
+    .hero-card .big { font-family: Fraunces, Georgia, serif; font-size: 40px; margin: 14px 0 10px; }
+    .hero-card p { color: var(--muted); line-height: 1.7; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .pill { padding: 10px 14px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 14px; }
+    .grid { display: grid; gap: 24px; }
+    .section { padding: 36px; margin-top: 26px; }
+    .section-head { display: flex; justify-content: space-between; gap: 18px; align-items: end; margin-bottom: 26px; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 60ch; line-height: 1.7; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .card { padding: 22px; border-radius: var(--radius-sm); background: #fff; border: 1px solid var(--border); }
+    .card h3, .detail h3 { margin: 0 0 8px; font-size: 20px; }
+    .card p, .detail p { margin: 0; color: var(--muted); line-height: 1.7; }
+    .detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .detail { padding: 24px; border-radius: var(--radius-sm); background: linear-gradient(180deg, #fff, rgba(255,255,255,0.84)); border: 1px solid var(--border); }
+    ul { margin: 0; padding-left: 20px; color: var(--muted); line-height: 1.8; }
+    li + li { margin-top: 10px; }
+    .cta { margin: 28px 0 40px; padding: 34px; display: flex; justify-content: space-between; gap: 22px; align-items: center; background: linear-gradient(135deg, rgba(255,255,255,0.96), rgba(255,255,255,0.84)); }
+    .cta p { color: var(--muted); margin: 12px 0 0; line-height: 1.7; max-width: 58ch; }
+    .footer { padding: 26px 28px 34px; margin-bottom: 40px; }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 18px; }
+    .footer small { color: var(--muted); display: block; margin-top: 6px; line-height: 1.7; }
+    .footer h3 { margin-bottom: 8px; }
+    .footer .linkline { display: flex; flex-direction: column; gap: 10px; color: var(--muted); line-height: 1.7; }
+    .tiny { color: var(--muted); font-size: 13px; margin-top: 24px; }
+    @media (max-width: 960px) {
+      .hero, .detail-grid, .footer-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: 1fr; }
+      .section-head, .cta { flex-direction: column; align-items: start; }
+      .hero-copy, .section, .cta, .footer, .hero-card { padding: 24px; }
+      h1 { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">This is a redesign concept for <strong>Punch Studio</strong> — not the live website.</div>
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">Punch Studio<small>Hair, brows &amp; lashes studio · East Broadway, Vancouver</small></div>
+      <a class="btn btn-secondary" href="https://punchstudio.ca/" target="_blank" rel="noreferrer">Current site</a>
+    </div>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow">Women-led Vancouver beauty studio redesign concept</div>
+        <h1>A homepage that feels as alive and confident as the studio itself.</h1>
+        <p>This concept gives Punch Studio a stronger first impression, a clearer service structure, and a warmer spotlight on the women-led story behind the brand.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#fixes">See what changed</a>
+          <a class="btn btn-secondary" href="#contact">Contact section</a>
+        </div>
+        <div class="pill-row"><div class="pill">Women-led business</div><div class="pill">Hair, brows &amp; lashes under one roof</div><div class="pill">East Broadway studio</div></div>
+      </div>
+      <aside class="hero-card">
+        <div>
+          <div class="label">Preview goal</div>
+          <div class="big">Sharper first impression</div>
+          <p>Believable homepage direction focused on trust, clearer service hierarchy, and less friction on the way to booking.</p>
+        </div>
+        <div class="pill-row">
+          <div class="pill">Preview URL ready</div>
+          <div class="pill">Mobile-first layout</div>
+          <div class="pill">No generic agency fluff</div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="services">
+      <div class="section-head">
+        <div>
+          <h2>Homepage structure</h2>
+        </div>
+        <p>A realistic direction for how the business could present itself online without changing the brand into something unrecognizable.</p>
+      </div>
+      <div class="cards"><article class="card"><h3>Cuts, colour &amp; styling</h3><p>A cleaner service overview that helps new clients quickly understand the studio’s core hair offering.</p></article><article class="card"><h3>Brows &amp; lashes</h3><p>Beauty services broken out with dedicated CTA space instead of getting lost inside a short paragraph.</p></article><article class="card"><h3>Artist-led brand story</h3><p>A homepage that actually surfaces the founders, the team, and the character of the studio.</p></article><article class="card"><h3>Stronger booking path</h3><p>A tighter route from first impression to inquiry or appointment request.</p></article></div>
+    </section>
+
+    <section class="section" id="fixes">
+      <div class="section-head">
+        <div><h2>What this concept fixes</h2></div>
+        <p>Everything here comes directly from issues visible on the current site — not generic redesign boilerplate.</p>
+      </div>
+      <ul><li>Turns the sparse homepage into a fuller brand story without losing the studio’s personality.</li><li>Fixes the rough contact presentation where the address currently runs together as “Located in Beautiful vancouver, bc758 E BROADWAY”.</li><li>Creates clearer separation between hair, brows, lashes, and artist/team content.</li><li>Gives first-time visitors more confidence before they click out to book.</li></ul>
+    </section>
+
+    <section class="section">
+      <div class="section-head">
+        <div><h2>Design rationale</h2></div>
+        <p>Why this version should convert more cleanly while still feeling believable for the business and the neighbourhood.</p>
+      </div>
+      <div class="detail-grid"><div class="detail"><h3>What the current site undersells</h3><p>Punch has real personality and a strong story, but the homepage is so light that new visitors do not get much of that energy.</p></div><div class="detail"><h3>What this concept changes</h3><p>The redesign leads with brand character, clearer service categories, and a more deliberate booking path.</p></div><div class="detail"><h3>Why it fits the category</h3><p>Studios like this convert better when the site feels editorial, personal, and easy to trust in the first thirty seconds.</p></div></div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div>
+        <h2>Let the website carry more of the studio&#x27;s actual energy.</h2>
+        <p>Built to feel warm, modern, and human — not like a generic salon template.</p>
+      </div>
+      <div class="actions">
+        <a class="btn btn-primary" href="mailto:punchstudiocompany@gmail.com">Email business</a>
+        <a class="btn btn-secondary" href="https://punchstudio.ca/" target="_blank" rel="noreferrer">Open current site</a>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div>
+          <h3>Punch Studio</h3>
+          <small>Preview concept created on 2026-04-06 for outreach review. The live business remains at https://punchstudio.ca/.</small>
+        </div>
+        <div class="linkline">
+          <strong>Contact</strong>
+          <span><a href="mailto:punchstudiocompany@gmail.com">punchstudiocompany@gmail.com</a></span>
+          
+        </div>
+        <div class="linkline">
+          <strong>Location</strong>
+          <span>758 E Broadway, Vancouver, BC</span>
+          <span>East Broadway, Vancouver</span>
+        </div>
+      </div>
+      <div class="tiny">Redesign concept by Garv. Not affiliated with the business.</div>
+    </footer>
+  </div>
+</body>
+</html>
