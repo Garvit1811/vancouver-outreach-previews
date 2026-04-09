@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zawa Restaurant — Preview Concept</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#14110f; --ink:#f5efe8; --muted:#c5b6a4; --accent:#c79043; --panel:#1d1916; --border:rgba(255,255,255,0.10); }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--ink); }
+    .wrap { width:min(1100px, calc(100% - 40px)); margin:0 auto; }
+    .hero { padding:88px 0 56px; }
+    .eyebrow { text-transform:uppercase; letter-spacing:.12em; font-size:12px; color:var(--accent); font-weight:700; }
+    h1,h2,h3 { font-family:Fraunces, Georgia, serif; margin:0; }
+    h1 { font-size:clamp(2.4rem, 5vw, 4.7rem); line-height:1.02; margin-top:16px; max-width:820px; }
+    .sub { max-width:720px; color:var(--muted); font-size:1.08rem; line-height:1.8; margin-top:18px; }
+    .pills { display:flex; flex-wrap:wrap; gap:10px; margin-top:28px; }
+    .pill { display:inline-flex; padding:10px 14px; border-radius:999px; background:var(--panel); border:1px solid var(--border); font-size:.92rem; }
+    .meta { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:34px; }
+    .meta .item,.card,.panel { background:var(--panel); border:1px solid var(--border); border-radius:22px; box-shadow:0 20px 60px rgba(0,0,0,0.28); }
+    .meta .item { padding:20px; }
+    .label { color:var(--muted); font-size:.78rem; text-transform:uppercase; letter-spacing:.08em; font-weight:700; }
+    .value { margin-top:8px; font-weight:600; line-height:1.5; }
+    .section { padding:28px 0 8px; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:20px; }
+    .card { padding:24px; }
+    .card h3 { font-size:1.35rem; margin-bottom:10px; }
+    .card p, li, .panel p { color:var(--muted); line-height:1.75; }
+    .columns { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-top:20px; }
+    .panel { padding:24px; }
+    ul { margin:14px 0 0 18px; padding:0; }
+    .cta { padding:28px 0 80px; }
+    .cta .panel { padding:30px; display:flex; justify-content:space-between; gap:20px; align-items:end; }
+    .btn { display:inline-block; background:var(--accent); color:#fff; text-decoration:none; padding:14px 20px; border-radius:999px; font-weight:700; }
+    .note { margin-top:14px; color:var(--muted); font-size:.95rem; }
+    @media (max-width: 860px) { .meta,.grid,.columns,.cta .panel { grid-template-columns:1fr; display:grid; } h1 { font-size:2.7rem; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="eyebrow">Commercial Drive restaurant redesign concept</div>
+      <h1>A warmer, sharper homepage for a restaurant with real neighborhood character.</h1>
+      <p class="sub">This concept packages Zawa more like the lively local venue it is, with clearer booking, events, and menu entry points.</p>
+      <div class="pills"><span class="pill">Commercial Drive institution</span><span class="pill">Breakfast to late-night hours</span><span class="pill">Food, drinks, and live entertainment</span></div>
+      <div class="meta">
+        <div class="item"><div class="label">Business</div><div class="value">Zawa Restaurant</div></div>
+        <div class="item"><div class="label">Website reviewed</div><div class="value">https://zawarestaurant.com/</div></div>
+        <div class="item"><div class="label">Contact path</div><div class="value">zawarestaurant@gmail.com<br>(604) 255-0470</div></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="eyebrow">Redesign direction</div>
+      <h2>What the concept emphasizes</h2>
+      <div class="grid"><article class="card"><h3>Dining</h3><p>A stronger first impression for the all-day restaurant and bar experience.</p></article><article class="card"><h3>Events &amp; shows</h3><p>A proper home for weekly entertainment instead of empty or placeholder-feeling sections.</p></article><article class="card"><h3>Reservations</h3><p>A clearer mobile path to book a table quickly.</p></article><article class="card"><h3>Menu discovery</h3><p>Better structure for breakfast, drinks, and shareable favorites.</p></article></div>
+    </section>
+    <section class="section">
+      <div class="columns">
+        <div class="panel"><div class="eyebrow">Verified issues</div><ul><li>There are visible typos on key pages, including “togeather,” “tow decades,” and menu errors like “english mufn,” which chip away at trust.</li><li>Hours and happy-hour information are inconsistent across the site, making basic details harder to trust.</li><li>The Events &amp; Shows content is effectively hollow, despite entertainment being positioned as a core draw.</li><li>The site does not translate the venue’s personality into a modern mobile-first reservation and discovery experience.</li></ul></div>
+        <div class="panel"><div class="eyebrow">Why this direction</div><ul><li>Moves menu, reservations, and live events into clear first-screen actions.</li><li>Adds a more atmospheric brand presentation that matches the venue’s character.</li><li>Creates a usable events section instead of placeholder-like entertainment content.</li><li>Cleans up copy and trust signals so the site feels maintained and current.</li></ul></div>
+      </div>
+    </section>
+    <section class="cta">
+      <div class="panel">
+        <div>
+          <div class="eyebrow">Concept note</div>
+          <h2>Let the website sell the vibe before the customer even walks in.</h2>
+          <p>Built as a believable homepage direction for reservations, events, and stronger first impressions.</p>
+          <div class="note">Preview only. Draft outreach asset, not sent.</div>
+        </div>
+        <a class="btn" href="mailto:zawarestaurant@gmail.com">Public contact email</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
